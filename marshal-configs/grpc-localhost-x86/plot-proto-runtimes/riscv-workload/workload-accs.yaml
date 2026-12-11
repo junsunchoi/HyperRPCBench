@@ -1,0 +1,10 @@
+{
+  "name": "workload-accs",
+  "base": "br-base.json",
+  "host-init": "build-accs.sh",
+  "overlay": "overlay",
+  "rootfs-size": "1GB",
+  "workdir": ".",
+  "command": "/root/test_all_proto_runtimes",
+  "spike-args" : "--extension=rerocccluster"
+}

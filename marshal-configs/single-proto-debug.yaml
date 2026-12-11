@@ -1,0 +1,10 @@
+{
+  "name" : "single",
+  "base" : "br-base.json",
+  "workdir" : "single-proto-debug",
+  "host-init" : "build.sh",
+  "overlay" : "overlay",
+  "command" : "/root/protos_debug",
+  "linux-config" : "../../../firemarshal/example-workloads/br-base-htif-only-serial/htif-only-serial-kfrag",
+  "spike-args" : "--extension=rerocccluster",
+}

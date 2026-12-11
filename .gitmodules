@@ -1,0 +1,11 @@
+[submodule "oneTBB"]
+	path = oneTBB
+	url = https://github.com/abejgonzalez/oneTBB
+[submodule "third_party/grpc-public"]
+	path = third_party/grpc-public
+	url = https://github.com/junsunchoi/grpc-public.git
+	branch = full-scheds
+[submodule "third_party/HyperCompressBench"]
+	path = third_party/HyperCompressBench
+	url = https://github.com/google/HyperCompressBench
+	branch = main

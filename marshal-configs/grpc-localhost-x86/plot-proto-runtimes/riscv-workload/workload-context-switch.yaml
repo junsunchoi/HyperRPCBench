@@ -1,0 +1,10 @@
+{
+  "name": "workload-noaccs",
+  "base": "br-base.json",
+  "overlay": "overlay",
+  "host-init": "build-noaccs.sh",
+  "workdir": ".",
+  "rootfs-size": "1GB",
+  "command": "/root/protos_main_random_tput_new",
+  "spike-args" : "--extension=rerocccluster"
+}

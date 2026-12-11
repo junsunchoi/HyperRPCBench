@@ -1,0 +1,23 @@
+{
+  "name" : "grpc-localhost-experiments",
+  "base" : "grpc-base.yaml",
+  "rootfs-size" : "1GB",
+  "jobs" : [
+    {
+      "name" : "localhost-noaccel-fcfsskip",
+      "command" : "/root/run-localhost.sh rpcperf_main_noaccel",
+      "outputs" : ["/root/results/rpcperf_main_noaccel/client.txt", "/root/results/rpcperf_main_noaccel/server.txt"],
+    },
+    {
+      "name" : "localhost-accel-fcfsskip",
+      "command" : "/root/run-localhost.sh rpcperf_main_accel_fcfsskip",
+      "outputs" : ["/root/results/rpcperf_main_accel_fcfsskip/client.txt", "/root/results/rpcperf_main_accel_fcfsskip/server.txt"],
+    },
+    {
+      "name" : "localhost-accel-fcfsblock",
+      "command" : "/root/run-localhost.sh rpcperf_main_accel_fcfsblock",
+      "outputs" : ["/root/results/rpcperf_main_accel_fcfsskip/client.txt", "/root/results/rpcperf_main_accel_fcfsskip/server.txt"],
+    },
+  ],
+  "spike-args" : "--extension=rerocccluster",
+}

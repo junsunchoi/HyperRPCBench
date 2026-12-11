@@ -1,0 +1,8 @@
+{
+  "name" : "other",
+  "base" : "br-base.json",
+  "workdir" : "model-match",
+  "overlay" : "overlay",
+  "spike-args" : "--extension=rerocccluster",
+  "command" : "/root/simple_compress_test_UNUSED",
+}

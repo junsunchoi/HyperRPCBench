@@ -1,0 +1,15 @@
+{
+  "name" : "br-base-memcopy",
+  "base" : "br-base.json",
+  "linux-config" : "kconfig",
+  "distro" : {
+      "name" : "br",
+      "opts" : {
+          "configs" : ["distroCfg"],
+      }
+  },
+  "files" : [
+    [ "init.d/disable", "/etc/init.d/S50apache" ],
+    [ "init.d/disable", "/etc/init.d/S50dropbear" ]
+  ],
+}

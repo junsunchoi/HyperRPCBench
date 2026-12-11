@@ -1,0 +1,7 @@
+{
+  "name" : "grpc-base",
+  "base" : "br-base-memcopy.yaml",
+  "overlay" : "overlay",
+  "rootfs-size" : "1GB",
+  "host-init" : "build.sh",
+}

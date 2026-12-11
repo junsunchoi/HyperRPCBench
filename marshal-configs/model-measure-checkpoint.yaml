@@ -1,0 +1,16 @@
+{
+  "name" : "model-measure-checkpoint",
+  "base" : "br-base.json",
+  "workdir" : "model-measure",
+  "linux-config" : "../../../firemarshal/example-workloads/br-base-htif-only-serial/htif-only-serial-kfrag",
+  "host-init" : "build.sh",
+  "overlay" : "overlay",
+  "rootfs-size" : "1GB",
+  "jobs" : [
+    {
+      "name" : "proto-compress-protoaccel",
+      "command" : "/root/protos_main_protoaccel",
+    },
+  ],
+  "spike-args" : "--extension=rerocccluster",
+}

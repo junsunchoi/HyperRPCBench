@@ -1,0 +1,61 @@
+{
+  "name" : "sweeping",
+  "base" : "br-base.json",
+  "host-init" : "build.sh",
+  "workdir" : "model-measure",
+  "overlay" : "overlay",
+  "rootfs-size" : "1GB",
+  "jobs" : [
+    # {
+    #   "name" : "proto-compress-noaccel",
+    #   "command" : "/usr/bin/firesim-start-trigger && /root/protos_main_noaccel && /usr/bin/firesim-end-trigger",
+    # },
+    # {
+    #   "name" : "proto-compress-compaccel",
+    #   "command" : "/usr/bin/firesim-start-trigger && /root/protos_main_compaccel && /usr/bin/firesim-end-trigger",
+    # },
+#     {
+#       "name" : "proto-compress-protoaccel",
+# #"command" : "/usr/bin/firesim-start-trigger && /root/protos_main_protoaccel && /usr/bin/firesim-end-trigger",
+#       "command" : "/root/protos_main_protoaccel",
+#     },
+    # {
+    #   "name" : "encrypt-test-noaccel",
+    #   "command" : "/usr/bin/firesim-start-trigger && /root/encrypt_test_noaccel && /usr/bin/firesim-end-trigger",
+    # },
+    # {
+    #   "name" : "encrypt-test-accel",
+    #   "command" : "/usr/bin/firesim-start-trigger && /root/encrypt_test_accel && /usr/bin/firesim-end-trigger",
+    # },
+
+    {
+      "name" : "proto-compress-protoaccel-0",
+      "command" : "/root/protos_main_protoaccel_0",
+    },
+    {
+      "name" : "proto-compress-protoaccel-1",
+      "command" : "/root/protos_main_protoaccel_1",
+    },
+    {
+      "name" : "proto-compress-protoaccel-2",
+      "command" : "/root/protos_main_protoaccel_2",
+    },
+    {
+      "name" : "proto-compress-protoaccel-3",
+      "command" : "/root/protos_main_protoaccel_3",
+    },
+    {
+      "name" : "proto-compress-protoaccel-4",
+      "command" : "/root/protos_main_protoaccel_4",
+    },
+    {
+      "name" : "proto-compress-protoaccel-5",
+      "command" : "/root/protos_main_protoaccel_5",
+    },
+    # {
+    #   "name" : "proto-compress-protoaccel-6",
+    #   "command" : "/root/protos_main_protoaccel_6",
+    # },
+  ],
+  "spike-args" : "--extension=rerocccluster",
+}

@@ -1,0 +1,23 @@
+{
+  "name" : "iperf3",
+  "base" : "br-base-memcopy.yaml",
+#"base" : "br-base.json",
+  "distro" : {
+      "name" : "br",
+      "opts" : {
+          "configs" : ["distroCfg"],
+      }
+  },
+  "jobs" : [
+    {
+      "name" : "client",
+      "command" : "ip link set dev eth0 mtu 9000 && ifconfig && sleep 0.1 && iperf3 -c 172.16.0.3 -t 3 && ifconfig && cat /proc/net/softnet_stat /proc/interrupts /proc/softirqs && poweroff",
+#"command" : "ip link set dev eth0 mtu 9000 && ifconfig && sleep 0.1 && /usr/bin/firesim-start-trigger && iperf3 -c 172.16.0.3 -t 1 && /usr/bin/firesim-end-trigger && ifconfig && cat /proc/net/softnet_stat /proc/interrupts /proc/softirqs && tail -n 100 /var/log/dmesg && poweroff",
+    },
+    {
+      "name" : "server",
+      "command" : "ip link set dev eth0 mtu 9000 && ifconfig && /usr/bin/firesim-start-trigger && iperf3 -s -1 && /usr/bin/firesim-end-trigger && ifconfig && cat /proc/net/softnet_stat /proc/interrupts /proc/softirqs && sleep 10 && poweroff",
+    },
+  ],
+  "spike-args" : "--extension=memcpy"
+}

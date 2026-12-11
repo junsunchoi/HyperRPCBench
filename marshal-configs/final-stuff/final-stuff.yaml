@@ -1,0 +1,32 @@
+{
+  "name" : "final-stuff",
+  "base" : "br-base.json",
+  "workdir" : "model-match",
+  "overlay" : "overlay",
+  "spike-args" : "--extension=rerocccluster",
+  "jobs" : [
+    {
+        "name": "srtf",
+        "command" : "/root/run-srtf.sh",
+        "outputs" : [ "/root/output" ]
+    },
+
+    {
+        "name": "cpuonly",
+        "command" : "/root/run-cpu-only.sh",
+        "outputs" : [ "/root/output" ]
+    },
+
+    {
+        "name": "fifo",
+        "command" : "/root/run-fifo.sh",
+        "outputs" : [ "/root/output" ]
+    },
+
+    {
+        "name": "unlimited",
+        "command" : "/root/run-unlimited.sh",
+        "outputs" : [ "/root/output" ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name" : "grpc-localhost",
+  "base" : "grpc-base.yaml",
+  "rootfs-size" : "1GB",
+  "command" : "/root/run-localhost.sh rpcperf_main_noaccel",
+  "outputs" : ["/root/results/rpcperf_main_noaccel/client.txt", "/root/results/rpcperf_main_noaccel/server.txt"],
+  "spike-args" : "--extension=rerocccluster",
+}

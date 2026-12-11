@@ -1,0 +1,7 @@
+{
+  "name" : "proto-measure",
+  "base" : "br-base.json",
+  "host-init" : "build.sh",
+  "overlay" : "overlay",
+  "command" : "/root/run.sh",
+}

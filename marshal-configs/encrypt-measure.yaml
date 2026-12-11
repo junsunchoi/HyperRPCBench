@@ -1,0 +1,8 @@
+{
+  "name" : "encrypt-measure",
+  "base" : "br-base.json",
+  "host-init" : "build.sh",
+  "overlay" : "overlay",
+  "command" : "/root/run.sh",
+  "spike-args" : "--extension=rerocccluster",
+}

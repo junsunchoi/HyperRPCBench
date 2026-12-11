@@ -1,0 +1,68 @@
+{
+  "name" : "grpc-two-node-experiments",
+  "base" : "grpc-base.yaml",
+  "overlay" : "overlay",
+  "rootfs-size" : "1GB",
+  "jobs" : [
+    # IP order is 172.16.0.2 going up by 1 per node
+
+    # noaccel means that the scheduling doesn't matter (keep the name for now)
+    {
+      "name" : "server-grpc-noaccel",
+      "command" : "/root/run-server.sh rpcperf_main_noaccel",
+      "outputs" : ["/root/results/rpcperf_main_noaccel/server/client.txt", "/root/results/rpcperf_main_noaccel/server/server.txt"],
+    },
+    {
+      "name" : "client-grpc-noaccel",
+      "command" : "/root/run-client.sh rpcperf_main_noaccel 172.16.0.2",
+      "outputs" : ["/root/results/rpcperf_main_noaccel/client/client.txt", "/root/results/rpcperf_main_noaccel/client/server.txt"],
+    },
+
+    # scheduling testing
+    {
+      "name" : "server-grpc-accel-fcfsskip",
+      "command" : "/root/run-server.sh rpcperf_main_accel_fcfsskip",
+      "outputs" : ["/root/results/rpcperf_main_accel_fcfsskip/server/client.txt", "/root/results/rpcperf_main_accel_fcfsskip/server/server.txt"],
+    },
+    {
+      "name" : "client-grpc-accel-fcfsskip",
+      "command" : "/root/run-client.sh rpcperf_main_accel_fcfsskip 172.16.0.4",
+      "outputs" : ["/root/results/rpcperf_main_accel_fcfsskip/client/client.txt", "/root/results/rpcperf_main_accel_fcfsskip/client/server.txt"],
+    },
+
+    {
+      "name" : "server-grpc-accel-fcfsblock",
+      "command" : "/root/run-server.sh rpcperf_main_accel_fcfsblock",
+      "outputs" : ["/root/results/rpcperf_main_accel_fcfsblock/server/client.txt", "/root/results/rpcperf_main_accel_fcfsblock/server/server.txt"],
+    },
+    {
+      "name" : "client-grpc-accel-fcfsblock",
+      "command" : "/root/run-client.sh rpcperf_main_accel_fcfsblock 172.16.0.6",
+      "outputs" : ["/root/results/rpcperf_main_accel_fcfsblock/client/client.txt", "/root/results/rpcperf_main_accel_fcfsblock/client/server.txt"],
+    },
+
+    # {
+    #   "name" : "server-grpc-noaccel-1",
+    #   "command" : "/root/run-server.sh rpcperf_main_noaccel",
+    #   "outputs" : ["/root/results/rpcperf_main_noaccel/server/client.txt", "/root/results/rpcperf_main_noaccel/server/server.txt"],
+    # },
+    # {
+    #   "name" : "client-grpc-noaccel-1",
+    #   "command" : "/root/run-client.sh rpcperf_main_noaccel 172.16.0.4",
+    #   "outputs" : ["/root/results/rpcperf_main_noaccel/client/client.txt", "/root/results/rpcperf_main_noaccel/client/server.txt"],
+    # },
+    #
+    # # noaccel means that the scheduling doesn't matter (keep the name for now)
+    # {
+    #   "name" : "server-grpc-noaccel-2",
+    #   "command" : "/root/run-server.sh rpcperf_main_noaccel",
+    #   "outputs" : ["/root/results/rpcperf_main_noaccel/server/client.txt", "/root/results/rpcperf_main_noaccel/server/server.txt"],
+    # },
+    # {
+    #   "name" : "client-grpc-noaccel-2",
+    #   "command" : "/root/run-client.sh rpcperf_main_noaccel 172.16.0.6",
+    #   "outputs" : ["/root/results/rpcperf_main_noaccel/client/client.txt", "/root/results/rpcperf_main_noaccel/client/server.txt"],
+    # },
+
+  ]
+}

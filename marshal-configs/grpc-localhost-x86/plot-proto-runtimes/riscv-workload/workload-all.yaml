@@ -1,0 +1,17 @@
+{
+  "name": "workload-all",
+  "base": "workload-base.yaml",
+  "workdir": ".",
+  "rootfs-size": "1GB",
+  "spike-args" : "--extension=rerocccluster",
+  "jobs": [
+    {
+      "name": "noacc",
+      "command": "/root/protos_main_random_tput_new",
+    },
+    {
+      "name": "acc",
+      "command": "/root/test_all_proto_runtimes",
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name" : "iperf3-interactive",
+  "base" : "br-base-memcopy.yaml",
+  "workdir" : "iperf3",
+  "distro" : {
+      "name" : "br",
+      "opts" : {
+          "configs" : ["distroCfg"],
+      }
+  },
+  "spike-args" : "--extension=memcpy"
+}

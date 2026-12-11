@@ -1,0 +1,16 @@
+{
+  "name" : "baremetal-bw-measure",
+  "base" : "br-base-memcopy.yaml",
+  "host-init" : "build.sh",
+  "jobs" : [
+    {
+      "name" : "client",
+      "bin" : "overlay/root/client.riscv",
+    },
+    {
+      "name" : "server",
+      "bin" : "overlay/root/server.riscv",
+    },
+  ],
+  "spike-args" : "--extension=memcpy"
+}

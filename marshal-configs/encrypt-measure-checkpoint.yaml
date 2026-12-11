@@ -1,0 +1,10 @@
+{
+  "name" : "encrypt-measure-checkpoint",
+  "workdir" : "encrypt-measure",
+  "base" : "br-base.json",
+  "host-init" : "build.sh",
+  "overlay" : "overlay",
+  "command" : "/root/run.sh",
+  "linux-config" : "../../../firemarshal/example-workloads/br-base-htif-only-serial/htif-only-serial-kfrag",
+  "spike-args" : "--extension=rerocccluster",
+}

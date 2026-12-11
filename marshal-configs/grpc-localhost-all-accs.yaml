@@ -1,0 +1,9 @@
+{
+  "name" : "grpc-localhost-all-accs",
+  "base" : "grpc-base.yaml",
+  "rootfs-size" : "1GB",
+  "command" : "/root/run-localhost.sh rpcperf_main_accel_fcfsskip",
+  "outputs" : ["/root/results/rpcperf_main_accel_fcfsskip/client.txt", "/root/results/rpcperf_main_accel_fcfsskip/server.txt"],
+  "spike-args" : "--extension=rerocccluster",
+  "cpus" : 8,
+}

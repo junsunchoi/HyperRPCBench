@@ -1,0 +1,5 @@
+{
+  "name" : "grpc-two-node-all-accs",
+  "base" : "grpc-two-node.yaml",
+  "host-init" : "build.sh",
+}
